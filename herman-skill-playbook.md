@@ -2,10 +2,23 @@
 
 ## 🎯 Prinsip Utama
 
-1. **Eksekusi dulu, diskusi belakangan** - Jalankan command, lihat hasil, baru koreksi
-2. **Cek dulu sebelum install** - Inspect repo/file sebelum eksekusi
-3. **Backup sebelum ubah** - Selalu backup config/DB sebelum modifikasi
-4. **Verify after execution** - Pastikan hasil akurat sebelum kabarkan
+1. **🔥 LOAD SKILL DULU, baru eksekusi** - WAJIB pakai `skill_view(name='...')` SEBELUM jalankan task. Skill kasih knowledge & workflow yang benar. Jangan langsung `execute_code`/`terminal` tanpa panduan.
+2. **Eksekusi dulu, diskusi belakangan** - Jalankan command, lihat hasil, baru koreksi
+3. **Cek dulu sebelum install** - Inspect repo/file sebelum eksekusi
+4. **Backup sebelum ubah** - Selalu backup config/DB sebelum modifikasi
+5. **Verify after execution** - Pastikan hasil akurat sebelum kabarkan
+
+### ⚠️ Kapan pakai Skill vs Execute Code
+
+| Situasi | Gunakan | Contoh |
+|---------|---------|--------|
+| Analisa data, download, ETL | **skill_view** dulu → `terminal`/`execute_code` | `skill_view('gdrive-csv-duckdb')` lalu query |
+| Install tool/plugin dari GitHub | **skill_view** dulu → `terminal` | `skill_view('github-repo-management')` |
+| Setup service (9Router, dll) | **skill_view** dulu → `terminal` | `skill_view('service-management')` |
+| Task ad-hoc, script sekali jalan | `execute_code` langsung | Hitung ringkas, convert format |
+| Query sederhana 1 baris | `terminal` langsung | `duckdb db.duckdb -c "SELECT 1"` |
+
+**Rule: Kalau ada skill yang relevan, WAJIB load dulu. Skill = knowledge base agent. Tanpa skill, agent cuma nebak.**
 
 ---
 
